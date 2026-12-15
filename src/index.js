@@ -1,12 +1,13 @@
 import express from 'express';
 
 const app = express();
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 8080;
 
 app.use(express.json());
 
-app.get('/', (req, res) => {
-  res.json({ message: 'Hello from mathePrüfung-backend!' });
+app.get('/api/ping', (req, res) => {
+  res.status(200)
+  res.json({ message: 'server is avaible' });
 });
 
 app.listen(port, () => {
