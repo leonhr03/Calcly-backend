@@ -10,6 +10,6 @@ export function loadExams(req, res) {
   const data = db.prepare("SELECT * FROM exams")
 
   if (data.lenght <= 0) {
-    
+    res.json("")
   }
 }
