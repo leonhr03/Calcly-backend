@@ -7,15 +7,11 @@ export function addExam(req, res) {
 }
 
 export function loadExams(req, res) {
-  const data = db.prepare("SELECT * FROM exams")
+  const data = db.prepare("SELECT id, year, type, filename FROM exams").all()
 
-  if (data.lenght <= 0) {
-    res.json("no exams where found")
-  }
-  else if (!data) {
-    res.json("exams not exist")
-  }
-  else{
+  if (data.length === 0) {
+    res.json("no exams were found")
+  } else {
     res.json(data)
   }
 }
