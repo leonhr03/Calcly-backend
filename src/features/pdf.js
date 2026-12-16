@@ -3,5 +3,9 @@ import db from "../db.js"
 export function addExam(req, res) {
   const {year, type, filename, pdfBlob} = req.body
 
-  
+  db.prepare("")
+}
+
+export function loadExams(req, res) {
+  const data = db.prepare("")
 }
