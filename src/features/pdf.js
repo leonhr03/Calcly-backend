@@ -7,5 +7,9 @@ export function addExam(req, res) {
 }
 
 export function loadExams(req, res) {
-  const data = db.prepare("")
+  const data = db.prepare("SELECT * FROM exams")
+
+  if (data.lenght <= 0) {
+    
+  }
 }
